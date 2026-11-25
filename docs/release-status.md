@@ -1,6 +1,6 @@
 # Electrician Route Checker build review
 
-Prepared for Elec Training Ltd on 17 November 2026 and updated during submission preparation. **Ready for submission: NO.** The user has uploaded the corrected ZIP and created a portal draft. The MCP scan and public-review submission are not yet confirmed; nothing has been published.
+Prepared for Elec Training Ltd on 17 November 2026 and updated during submission preparation. **Approval reported by the user on 25 November 2026; publication pending confirmation.** The approved portal version and its publication state have not yet been independently observed. The user has explicitly requested help publishing.
 
 The four-tool MCP service is live on Vercel and passes local and public unauthenticated MCP protocol and guidance checks. The working GitHub repository is private. The final submission ZIP is deliberately withheld until approved terms and recording URLs are supplied and verified and the remaining release checks are complete.
 
@@ -23,7 +23,7 @@ The four-tool MCP service is live on Vercel and passes local and public unauthen
 | Three negative tests | 3/3 PASS locally and on production at the mapped MCP tool-response layer; all three ChatGPT answers PASS with plugin activity observed; raw tool names and arguments not exposed in screenshots |
 | Demo URL | Missing; portal explicitly requires a video walkthrough URL; recording checklist prepared using the eight tested ChatGPT cases |
 | OpenAI automated scan | NOT RUN |
-| Ready for submission | NO |
+| Release state | User reports OpenAI approval on 25 November 2026; publication requested and not yet confirmed |
 
 ## Build contents
 
@@ -93,6 +93,10 @@ The challenge is now live on production deployment `dpl_Foutr9HsuFZKjzov45skes2B
 The latest Review information screenshot shows Countries and translations, Test cases and Negative test cases with completed check marks. Supporting content reports Demo recording URL is required, and its Video walkthrough URL input is editable. Release notes are already populated. The metadata panel visibly imports website https://elec.training/, Education, developer mandeep singh and the selected policy URLs; the skill row shows Checks passed. This is evidence of those displayed fields and skill checks, not confirmation of domain verification, an MCP tool-scan pass, public review approval or publication. A genuine recording link must be added and saved. See docs/demo-script.md for a concise walkthrough plan.
 
 The subsequent screenshot reports MCP configuration Configured, Review status Needs attention, Publication Not published, and a blocking metadata finding Select a valid category. The initial category Education is not an accepted public-directory category title. OpenAI's submission-errors reference lists Education & Research; the source manifest and builder are corrected to that exact value, and local validation now checks the documented supported titles. The skill continues to show Checks passed. Configured is recorded as observed; it does not independently establish the tool-scan findings or a successful public review. The user reports uploading the video to YouTube, but its URL has not yet been supplied here. The corrected ZIP continues to omit demo_recording_url so a video URL already saved in the portal is preserved according to the documented scalar-field omission behaviour; recheck Review information after uploading the category fix.
+
+## Approval and publishing follow-up
+
+On 25 November 2026 the user reported approval and requested publication. This authorises publishing the approved Electrician Route Checker version. Browser control currently fails with an unavailable native pipe, so the portal approval and publish button cannot be inspected or operated from this session. The production MCP service was rechecked: all four tools were discoverable and all five positive and three negative mapped tool-response cases passed. No package, MCP origin or runtime change was made for publishing. Guide the user to select the approved package version at https://platform.openai.com/plugins, choose Publish plugin, and confirm publication. A Published status and public listing URL must still be observed before claiming completion or a verified public website link. Earlier missing-material rows are the last locally collected evidence, not a claim that OpenAI approved an incomplete submission.
 
 ## Reference documentation
 

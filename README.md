@@ -31,7 +31,7 @@ The repository documentation covers service privacy, publisher details and relea
 
 Every tool is annotated read-only, non-destructive, idempotent and bounded (`openWorldHint: false`). The tools do not browse or initiate external actions.
 
-Production MCP endpoint: **https://elec-electrician-route-checker.vercel.app/mcp**. Hosting: Vercel, project `elec-electrician-route-checker` in `mkwebtecindias-projects`. The stable production alias is used in `plugin/mcp.json`; do not replace it with a deployment-specific preview address. Public unauthenticated MCP tests passed on 17 November 2026. ChatGPT and submission validation remain pending.
+Production MCP endpoint: **https://elec-electrician-route-checker.vercel.app/mcp**. Hosting: Vercel, project `elec-electrician-route-checker` in `mkwebtecindias-projects`. The stable production alias is used in `plugin/mcp.json`; do not replace it with a deployment-specific preview address. Version 1.1.0 passed public unauthenticated MCP tests on 2 December 2026. The existing plugin is published according to the user; the 1.1.0 listing update and fresh ChatGPT checks remain pending. See [the update handoff](docs/update-2711.md).
 
 ## Agent skill on Skills.sh
 

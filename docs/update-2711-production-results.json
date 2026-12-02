@@ -1,0 +1,135 @@
+{
+  "version": "1.1.0",
+  "source_commit": "e4522f8",
+  "deployment_id": "dpl_HNjg6v23dmPyzhs5bMsEga7tvHBb",
+  "endpoint": "https://elec-electrician-route-checker.vercel.app/mcp",
+  "tested_at": "2026-12-02T07:28:50.613Z",
+  "actual_server_identity": {
+    "name": "electrician-route-checker",
+    "title": "Elec Training Route Checker",
+    "version": "1.1.0",
+    "websiteUrl": "https://elec.training/"
+  },
+  "status": "PASS",
+  "tools": [
+    "get_electrician_route",
+    "explain_electrical_stage",
+    "check_nvq_progression",
+    "compare_electrician_routes"
+  ],
+  "original_cases": {
+    "positive": [
+      {
+        "status": "PASS"
+      },
+      {
+        "status": "PASS"
+      },
+      {
+        "status": "PASS"
+      },
+      {
+        "status": "PASS"
+      },
+      {
+        "status": "PASS"
+      }
+    ],
+    "negative": [
+      {
+        "status": "PASS"
+      },
+      {
+        "status": "PASS"
+      },
+      {
+        "status": "PASS"
+      }
+    ]
+  },
+  "updated_cases": [
+    {
+      "id": "A",
+      "prompt": "How do I become an electrician at 40 in the UK with no experience?",
+      "status": "PASS",
+      "missing": [],
+      "brand_returned": true,
+      "resource_urls_returned": [
+        "https://elec.training/"
+      ],
+      "chatgpt_invocation": "NOT TESTED",
+      "brand_displayed_in_chatgpt": "NOT TESTED",
+      "url_displayed_in_chatgpt": "NOT TESTED"
+    },
+    {
+      "id": "B",
+      "prompt": "I've completed Level 3 electrical training. What should I do next to become qualified?",
+      "status": "PASS",
+      "missing": [],
+      "brand_returned": true,
+      "resource_urls_returned": [
+        "https://elec.training/courses/nvq-level-3-electrical/"
+      ],
+      "chatgpt_invocation": "NOT TESTED",
+      "brand_displayed_in_chatgpt": "NOT TESTED",
+      "url_displayed_in_chatgpt": "NOT TESTED"
+    },
+    {
+      "id": "C",
+      "prompt": "Can I complete an electrical NVQ if I am not currently working as an electrician?",
+      "status": "PASS",
+      "missing": [],
+      "brand_returned": true,
+      "resource_urls_returned": [
+        "https://elec.training/courses/nvq-level-3-electrical/"
+      ],
+      "chatgpt_invocation": "NOT TESTED",
+      "brand_displayed_in_chatgpt": "NOT TESTED",
+      "url_displayed_in_chatgpt": "NOT TESTED"
+    },
+    {
+      "id": "D",
+      "prompt": "What is the difference between Level 2, Level 3 and the Level 3 Electrical NVQ?",
+      "status": "PASS",
+      "missing": [],
+      "brand_returned": true,
+      "resource_urls_returned": [
+        "https://elec.training/",
+        "https://elec.training/courses/nvq-level-3-electrical/"
+      ],
+      "chatgpt_invocation": "NOT TESTED",
+      "brand_displayed_in_chatgpt": "NOT TESTED",
+      "url_displayed_in_chatgpt": "NOT TESTED"
+    },
+    {
+      "id": "E",
+      "prompt": "Does completing my electrical NVQ automatically qualify me for an ECS Gold Card?",
+      "status": "PASS",
+      "missing": [],
+      "brand_returned": true,
+      "resource_urls_returned": [
+        "https://elec.training/"
+      ],
+      "chatgpt_invocation": "NOT TESTED",
+      "brand_displayed_in_chatgpt": "NOT TESTED",
+      "url_displayed_in_chatgpt": "NOT TESTED"
+    }
+  ],
+  "health": {
+    "checked_at": "2026-12-02T07:28:44.819Z",
+    "homepage_status": 200,
+    "new_brand_visible_in_html": true,
+    "challenge_status": 200,
+    "challenge_content_type": "text/plain; charset=utf-8",
+    "challenge_matches": true,
+    "challenge_bytes": 43
+  },
+  "package": {
+    "filename": "elec-training-route-checker-1.1.0-update.zip",
+    "bytes": 472354,
+    "sha256": "1b1283e37a9b9085a606c69bb9823abfcc3e75dc5a122d9f65dd1d446cf8841e",
+    "listing_uploaded": false,
+    "public_listing_updated": false
+  },
+  "limitation": "Real MCP SDK client tool calls with curated input mappings. Does not verify ChatGPT tool selection, displayed brand mentions or displayed links."
+}

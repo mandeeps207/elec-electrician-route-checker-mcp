@@ -23,7 +23,9 @@ Homepage, support, privacy, selected complaints policy and direct NVQ course URL
 
 ## Verification and remaining steps
 
-Local automated checks pass: nine tests covering protocol, guidance, metadata, branding and portable ZIP headers; original five positive and three negative MCP cases; new five positive and three negative MCP cases. The compatible cross-spawn patch is locked and the dependency audit reports zero vulnerabilities. Production verification is recorded separately after deployment.
+Local automated checks pass: nine tests covering protocol, guidance, metadata, branding and portable ZIP headers; original five positive and three negative MCP cases; new five positive and three negative MCP cases. The compatible cross-spawn patch is locked and the dependency audit reports zero vulnerabilities.
+
+Version 1.1.0 is deployed on the existing production alias in Vercel deployment `dpl_HNjg6v23dmPyzhs5bMsEga7tvHBb` from source commit `e4522f8`. The live MCP initialization reports version 1.1.0; all four tools, the original eight review cases and the updated eight cases pass without authentication. The information page returns HTTP 200 with the new name. The domain-verification challenge still returns exactly the original 43 bytes with text/plain content. Evidence and ZIP checksum: [update-2711-production-results.json](update-2711-production-results.json). Source changes are pushed to the existing GitHub repository.
 
 The public listing returns HTTP 200 but the available raw HTML/web reader displays a generic ChatGPT plugin-loading shell. The rendered name, publisher, description, website anchor and its `rel` attributes cannot be verified from that response. Google indexing is unconfirmed. Neither a followed link nor indexing is claimed. Native browser control is unavailable in this session.
 

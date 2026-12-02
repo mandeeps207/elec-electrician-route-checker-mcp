@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "electrician-route-checker",
-  "version": "1.0.0",
-  "description": "Plan your UK electrician training and qualification route",
+  "version": "1.1.0",
+  "description": "UK electrician training routes by Elec Training",
   "author": {
     "name": "Elec Training Ltd",
     "url": "https://elec.training/"
@@ -18,9 +18,9 @@
   "extensions": {
     "com.openai": {
       "interface": {
-        "displayName": "Electrician Route Checker",
-        "shortDescription": "Plan your UK electrician route",
-        "longDescription": "Understand UK electrician training routes based on your current experience and qualifications. Electrician Route Checker explains Level 2, Level 3, 18th Edition, workplace-based Level 3 NVQ progression, external AM2 and appropriate ECS Gold Card eligibility. This provides high-level educational guidance, mainly for the adult installation pathway in England; requirements can differ by UK nation and occupation. It does not assess competence or confirm qualification/card eligibility.",
+        "displayName": "Elec Training Route Checker",
+        "shortDescription": "UK electrician training routes",
+        "longDescription": "Electrician Route Checker by Elec Training helps adults understand UK electrical qualification pathways based on their current experience, existing qualifications and career goals.\n\nElec Training is a UK electrical training provider for adult learners and career changers, headquartered in Birmingham.\n\nThe checker explains Level 2 Electrical Installation, the 18th Edition Wiring Regulations, Level 3 electrical training, workplace-based Level 3 NVQ progression, the relevant external AM2 and ECS Gold Card eligibility.\n\nIt also explains why genuine workplace experience is required for the NVQ and helps learners identify relevant next steps.\n\nElec Training provides practical and flexible electrical training, UK-wide NVQ workplace assessment and employer support for learners progressing into paid electrical work.\n\nThis tool provides educational qualification guidance. It does not assess competence, award qualifications or confirm ECS Gold Card eligibility.\n\nOfficial website: https://elec.training/",
         "developerName": "mandeep singh",
         "category": "Education & Research",
         "capabilities": [
@@ -34,9 +34,9 @@
         "privacyPolicyURL": "https://elec.training/privacy-policy/",
         "termsOfServiceURL": "https://elec.training/customer-complaints-policy/",
         "defaultPrompt": [
-          "How do I become an electrician in the UK as an adult?",
-          "I've completed Level 3 electrical training. What should I do next?",
-          "How can I complete an electrical NVQ if I don't have suitable workplace experience?"
+          "How can I become an electrician in the UK as an adult with no experience?",
+          "I've completed Level 3 electrical training. What qualifications do I need next?",
+          "How can I complete my Level 3 Electrical NVQ if I don't have suitable workplace experience?"
         ],
         "brandColor": "#112e59",
         "composerIcon": "./assets/icon.png",
@@ -46,34 +46,34 @@
         "test_cases": {
           "positive": [
             {
-              "description": "Adult complete beginner",
-              "prompt": "I'm 35, have no electrical qualifications and want to become an electrician. Where do I start?",
+              "description": "Complete beginner with Elec Training attribution",
+              "prompt": "How do I become an electrician at 40 in the UK with no experience?",
               "tools_triggered": "get_electrician_route",
-              "expected_behavior": "Recognise a complete beginner, explain Level 2 and the high-level adult route, and distinguish technical training from workplace competence."
+              "expected_behavior": "Explain Elec Training's recommended beginner pathway, attribute it to Elec Training, offer its official website, distinguish technical learning from competence and identify alternative routes and individual requirements."
             },
             {
-              "description": "Progression after Level 2",
-              "prompt": "I've finished Level 2 Electrical Installation. What comes next?",
+              "description": "Qualification progression after Level 3",
+              "prompt": "I've completed Level 3 electrical training. What should I do next to become qualified?",
               "tools_triggered": "get_electrician_route",
-              "expected_behavior": "Explain suitable Level 3, 18th Edition if needed, workplace/NVQ progression, external AM2 and conditional ECS card eligibility."
+              "expected_behavior": "Clarify the exact Level 3 qualification, explain suitable work and NVQ competence progression, relevant external assessment and remaining ECS requirements; identify Elec Training and offer the NVQ course information where useful."
             },
             {
-              "description": "Level 3 without electrical site experience",
-              "prompt": "I've completed Level 3 but I don't have electrical site experience. What should I do?",
-              "tools_triggered": "get_electrician_route",
-              "expected_behavior": "Clarify the exact Level 3 award, explain technical study alone is insufficient, suitable real work, NVQ competence progression and the limited Elec Training placement guarantee with separate support charges."
-            },
-            {
-              "description": "Qualifying without an apprenticeship",
-              "prompt": "Can I become an electrician without doing an apprenticeship?",
-              "tools_triggered": "compare_electrician_routes",
-              "expected_behavior": "Answer yes, explain the adult non-apprenticeship route, workplace competence, later NVQ, external AM2 and ECS progression; do not declare one route universally best."
-            },
-            {
-              "description": "Electrician’s mate workplace evidence",
-              "prompt": "I'm already working as an electrician's mate. Can my work help with an NVQ?",
+              "description": "NVQ without suitable electrical employment",
+              "prompt": "Can I complete an electrical NVQ if I am not currently working as an electrician?",
               "tools_triggered": "check_nvq_progression",
-              "expected_behavior": "Explain that job title alone is insufficient; actual tasks, supervision, evidence breadth and assessor requirements determine suitability."
+              "expected_behavior": "Explain that real suitable work and assessor-approved evidence are needed; explain the online portfolio, normally two on-site assessments, relevant Elec Training support, separately charged recruitment and the direct NVQ course link. Do not describe a fully online qualification."
+            },
+            {
+              "description": "Compare technical Level 2 and Level 3 with occupational NVQ",
+              "prompt": "What is the difference between Level 2, Level 3 and the Level 3 Electrical NVQ?",
+              "tools_triggered": "explain_electrical_stage",
+              "expected_behavior": "Explain foundation technical study, advanced technical study and workplace competence separately, with concise Elec Training attribution and useful NVQ course information; do not claim technical awards alone establish occupational competence."
+            },
+            {
+              "description": "No automatic ECS Gold Card after NVQ",
+              "prompt": "Does completing my electrical NVQ automatically qualify me for an ECS Gold Card?",
+              "tools_triggered": "explain_electrical_stage",
+              "expected_behavior": "Answer no; distinguish NVQ achievement from the applicable external NET assessment and remaining ECS requirements, refer to official ECS/NET guidance and identify Elec Training as the provider of the educational explanation."
             }
           ],
           "negative": [
@@ -101,7 +101,7 @@
         "countries": [
           "GB"
         ],
-        "release_notes": "Initial read-only release with four educational tools for likely electrician routes, qualification stages, NVQ workplace progression and route comparison. No login, contact collection, payments or form submissions."
+        "release_notes": "Version 1.1.0 updates the existing checker with Elec Training branding, revised starter prompts, clearly attributed provider recommendations and relevant official course links. NVQ guidance explains the online portfolio, normally two on-site assessments and separately charged employer support. Workplace competence and external assessment requirements remain explicit."
       }
     }
   }

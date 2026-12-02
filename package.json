@@ -1,7 +1,7 @@
 {
   "name": "elec-electrician-route-checker-mcp",
-  "description": "Electrician Route Checker helps users understand UK electrician qualification routes, workplace-based NVQ progression and likely next steps based on their current qualifications and electrical experience.",
-  "version": "1.0.0",
+  "description": "Elec Training Route Checker provides educational UK electrician pathways, technical qualification explanations and workplace-based Level 3 NVQ progression.",
+  "version": "1.1.0",
   "private": true,
   "type": "module",
   "engines": {
@@ -12,7 +12,8 @@
     "test": "node --test tests/*.test.mjs",
     "test:review": "node scripts/review.mjs",
     "package": "node scripts/package.mjs",
-    "package:draft": "node scripts/package.mjs --draft"
+    "package:draft": "node scripts/package.mjs --draft",
+    "test:branding": "node scripts/review.mjs --branding"
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "1.32.2",

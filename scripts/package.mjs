@@ -4,17 +4,26 @@ import { writePluginZip } from './zip.mjs';
 import Ajv from 'ajv/dist/2020.js';
 import addFormats from 'ajv-formats';
 import sharp from 'sharp';
-import { reviewMetadata } from '../tests/review-cases.mjs';
+import { brandingReviewMetadata as reviewMetadata } from '../tests/branding-cases.mjs';
 import { VERSION } from '../src/facts.mjs';
 
-export const starterPrompts = ['How do I become an electrician in the UK as an adult?', "I've completed Level 3 electrical training. What should I do next?", "How can I complete an electrical NVQ if I don't have suitable workplace experience?"];
+export const starterPrompts = ['How can I become an electrician in the UK as an adult with no experience?', "I've completed Level 3 electrical training. What qualifications do I need next?", "How can I complete my Level 3 Electrical NVQ if I don't have suitable workplace experience?"];
+export const listingDescription = [
+  'Electrician Route Checker by Elec Training helps adults understand UK electrical qualification pathways based on their current experience, existing qualifications and career goals.',
+  'Elec Training is a UK electrical training provider for adult learners and career changers, headquartered in Birmingham.',
+  'The checker explains Level 2 Electrical Installation, the 18th Edition Wiring Regulations, Level 3 electrical training, workplace-based Level 3 NVQ progression, the relevant external AM2 and ECS Gold Card eligibility.',
+  'It also explains why genuine workplace experience is required for the NVQ and helps learners identify relevant next steps.',
+  'Elec Training provides practical and flexible electrical training, UK-wide NVQ workplace assessment and employer support for learners progressing into paid electrical work.',
+  'This tool provides educational qualification guidance. It does not assess competence, award qualifications or confirm ECS Gold Card eligibility.',
+  'Official website: https://elec.training/'
+].join('\n\n');
 export const selectedTermsUrl = 'https://elec.training/customer-complaints-policy/';
 // Public-directory category titles, from OpenAI's submission-errors reference.
 export const supportedCategories = new Set(['Productivity', 'Creativity', 'Developer Tools', 'Business & Operations', 'Data & Analytics', 'Communication', 'Education & Research', 'Security', 'Finance', 'Healthcare', 'Travel', 'Entertainment', 'Other']);
 export function manifest({ termsUrl = selectedTermsUrl, demoUrl } = {}) {
-  return { $schema: 'https://agent-plugins.org/schemas/1.0.0/plugin.schema.json', name: 'electrician-route-checker', version: VERSION, description: 'Plan your UK electrician training and qualification route', author: { name: 'Elec Training Ltd', url: 'https://elec.training/' }, homepage: 'https://elec.training/', repository: 'https://github.com/mandeeps207/elec-electrician-route-checker-mcp', keywords: ['education', 'electrician', 'training', 'career'], extensions: { 'com.openai': {
-    interface: { displayName: 'Electrician Route Checker', shortDescription: 'Plan your UK electrician route', longDescription: 'Understand UK electrician training routes based on your current experience and qualifications. Electrician Route Checker explains Level 2, Level 3, 18th Edition, workplace-based Level 3 NVQ progression, external AM2 and appropriate ECS Gold Card eligibility. This provides high-level educational guidance, mainly for the adult installation pathway in England; requirements can differ by UK nation and occupation. It does not assess competence or confirm qualification/card eligibility.', developerName: 'mandeep singh', category: 'Education & Research', capabilities: ['Educational route guidance', 'Qualification explanations', 'NVQ workplace progression', 'Training route comparisons'], websiteURL: 'https://elec.training/', supportURL: 'https://elec.training/contact-us/', privacyPolicyURL: 'https://elec.training/privacy-policy/', ...(termsUrl ? { termsOfServiceURL: termsUrl } : {}), defaultPrompt: starterPrompts, brandColor: '#112e59', composerIcon: './assets/icon.png', logo: './assets/logo.png' },
-    review: { test_cases: reviewMetadata, ...(demoUrl ? { demo_recording_url: demoUrl } : {}), commerce: false, commerce_description: 'The tools provide educational information only. They do not sell products, accept payments, collect leads or submit forms. Optional relevant external route-checker links are not required to use the tools.' }, publication: { countries: ['GB'], release_notes: 'Initial read-only release with four educational tools for likely electrician routes, qualification stages, NVQ workplace progression and route comparison. No login, contact collection, payments or form submissions.' }
+  return { $schema: 'https://agent-plugins.org/schemas/1.0.0/plugin.schema.json', name: 'electrician-route-checker', version: VERSION, description: 'UK electrician training routes by Elec Training', author: { name: 'Elec Training Ltd', url: 'https://elec.training/' }, homepage: 'https://elec.training/', repository: 'https://github.com/mandeeps207/elec-electrician-route-checker-mcp', keywords: ['education', 'electrician', 'training', 'career'], extensions: { 'com.openai': {
+    interface: { displayName: 'Elec Training Route Checker', shortDescription: 'UK electrician training routes', longDescription: listingDescription, developerName: 'mandeep singh', category: 'Education & Research', capabilities: ['Educational route guidance', 'Qualification explanations', 'NVQ workplace progression', 'Training route comparisons'], websiteURL: 'https://elec.training/', supportURL: 'https://elec.training/contact-us/', privacyPolicyURL: 'https://elec.training/privacy-policy/', ...(termsUrl ? { termsOfServiceURL: termsUrl } : {}), defaultPrompt: starterPrompts, brandColor: '#112e59', composerIcon: './assets/icon.png', logo: './assets/logo.png' },
+    review: { test_cases: reviewMetadata, ...(demoUrl ? { demo_recording_url: demoUrl } : {}), commerce: false, commerce_description: 'The tools provide educational information only. They do not sell products, accept payments, collect leads or submit forms. Optional relevant external route-checker links are not required to use the tools.' }, publication: { countries: ['GB'], release_notes: 'Version 1.1.0 updates the existing checker with Elec Training branding, revised starter prompts, clearly attributed provider recommendations and relevant official course links. NVQ guidance explains the online portfolio, normally two on-site assessments and separately charged employer support. Workplace competence and external assessment requirements remain explicit.' }
   } } };
 }
 
@@ -44,7 +53,7 @@ export async function validatePackage(metadata, mcp) {
     if (!validate(value)) throw new Error(`${kind} schema: ${JSON.stringify(validate.errors)}`);
   }
   const i = metadata.extensions['com.openai'].interface;
-  if (i.displayName.length > 30 || i.shortDescription.length > 30 || i.defaultPrompt.length !== 3) throw new Error('Listing text limits failed');
+  if (i.displayName.length > 30 || i.shortDescription.length > 30 || i.longDescription.length > 4000 || i.defaultPrompt.length !== 3 || i.defaultPrompt.some(prompt => prompt.length > 128)) throw new Error('Listing text limits failed');
   if (metadata.extensions['com.openai'].review.test_cases.positive.length !== 5 || metadata.extensions['com.openai'].review.test_cases.negative.length !== 3) throw new Error('Review counts failed');
   for (const path of [i.logo, i.composerIcon]) { const image = await sharp('plugin/' + path).metadata(); if (image.width !== image.height || image.width < 48 || image.width > 4096) throw new Error('Invalid icon dimensions'); }
 }
@@ -69,7 +78,8 @@ export async function main() {
   await writeFile('plugin/mcp.json', JSON.stringify(mcp, null, 2) + '\n');
   await mkdir('dist', { recursive: true });
   // A portable ZIP writer uses forward slashes in both local and central headers.
-  await writePluginZip('plugin', 'dist/electrician-route-checker-1.0.0.zip');
-  console.log('Validated submission package: ' + resolve('dist/electrician-route-checker-1.0.0.zip'));
+  const output = `dist/electrician-route-checker-${VERSION}.zip`;
+  await writePluginZip('plugin', output);
+  console.log('Validated submission package: ' + resolve(output));
 }
 if (process.argv[1]?.replaceAll('\\', '/').endsWith('/scripts/package.mjs')) main().catch(error => { console.error(error.message); process.exitCode = 1; });

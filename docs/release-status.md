@@ -1,5 +1,7 @@
 # Electrician Route Checker build review
 
+**Historical release record.** The 2 December 2026 version 1.1.0 update and its remaining verification steps are tracked in [update-2711.md](update-2711.md). The user has now supplied the existing public listing URL recorded there. Earlier pending states below describe evidence available at those earlier dates.
+
 Prepared for Elec Training Ltd on 17 November 2026 and updated during submission preparation. **Approval reported by the user on 25 November 2026; publication pending confirmation.** The approved portal version and its publication state have not yet been independently observed. The user has explicitly requested help publishing.
 
 The four-tool MCP service is live on Vercel and passes local and public unauthenticated MCP protocol and guidance checks. The working GitHub repository is private. The final submission ZIP is deliberately withheld until approved terms and recording URLs are supplied and verified and the remaining release checks are complete.

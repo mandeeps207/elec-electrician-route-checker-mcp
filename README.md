@@ -1,15 +1,14 @@
-# Electrician Route Checker
+# Elec Training Route Checker
 
-Electrician Route Checker is a read-only Model Context Protocol server from **[Elec Training Ltd](https://elec.training/)** for understanding UK electrician qualification routes, workplace progression and likely next steps based on a user's current qualifications and electrical experience.
+Elec Training Route Checker is a read-only Model Context Protocol server from **[Elec Training Ltd](https://elec.training/)** for understanding UK electrician qualification routes, workplace progression and likely next steps based on a user's current qualifications and electrical experience. Version 1.1.0 updates the existing service and plugin; their technical identifiers and production MCP URL remain stable.
 
 It supports electrician route planning, qualification-stage explanations, workplace-based NVQ progression and comparison of apprenticeships, college, T Levels and private adult training. It includes publisher-supplied training options where relevant; current availability and prices must be confirmed with the provider.
 
 ## Example prompts
 
-- I have no electrical experience. What route should I take to become an electrician in the UK?
-- I've completed Level 3 but have no workplace experience. What should I do next?
-- Where does the Level 3 NVQ fit into the electrician qualification route?
-- What happens after the NVQ?
+- How can I become an electrician in the UK as an adult with no experience?
+- I've completed Level 3 electrical training. What qualifications do I need next?
+- How can I complete my Level 3 Electrical NVQ if I don't have suitable workplace experience?
 
 ## Publisher and support
 
@@ -43,7 +42,7 @@ npx skills add mandeeps207/elec-electrician-route-checker-mcp --list
 npx skills add mandeeps207/elec-electrician-route-checker-mcp --skill electrician-course-route-checker -a codex
 ```
 
-The skill installs instructions, not an MCP connection. Configure the production endpoint above in an MCP-capable client and discover its tool schemas before use. The skill documents Elec Training's approved beginner sequence: Level 2 -> 18th Edition -> Level 3 -> workplace-based Level 3 NVQ -> relevant external AM2 -> appropriate ECS Gold Card pathway. It distinguishes that provider sequence from the service's general route below. Elec Training does not deliver AM2, and an NVQ does not automatically confer ECS Gold Card eligibility.
+The skill installs instructions, not an MCP connection. Configure the production endpoint above in an MCP-capable client and discover its tool schemas before use. The skill and service identify Elec Training's recommended beginner sequence: Level 2 -> 18th Edition -> Level 3 -> workplace-based Level 3 NVQ -> relevant external AM2 -> appropriate ECS Gold Card pathway. This recommendation is one recognised pathway; prior awards, experience and applicable requirements can change the sequence. Elec Training does not deliver AM2, and an NVQ does not automatically confer ECS Gold Card eligibility.
 
 ## Local development
 
@@ -75,9 +74,11 @@ Elec Training's published adult route is **Level 2 → 18th Edition → Level 3 
 
 This mainly describes the adult installation pathway in England. Routes and card schemes vary across Scotland, Wales and Northern Ireland, occupations, apprenticeships, experienced workers and overseas learning. A technical diploma is not an occupational competence award. Exact certificate numbers, units, the applicable AM2/AM2S/AM2E assessment, current BS 7671 and ECS/SJIB requirements need direct verification. The service cannot decide qualification or card eligibility.
 
-The versioned provider facts come from the publisher-approved project brief reviewed on 17 November 2026. Provider claims are identified as publisher supplied, not independently verified outcomes. Prices are dated and must be reconfirmed. Promotional outcome statistics are deliberately omitted from route advice because they are unnecessary to explain a learner’s next step. Refresh the fact base before each release and periodically after launch.
+The versioned provider facts incorporate the updated project brief and official website checked on 2 December 2026. Provider claims are attributed to Elec Training, rather than independently verified outcomes. Prices are dated and must be reconfirmed. Promotional outcome statistics are omitted from route advice. Refresh the fact base before each release and periodically after launch.
 
 Elec Training does not offer apprenticeships or deliver AM2. Its paid placement guarantee is restricted to Level 3 NVQ learners who need workplace experience required to complete their qualification. Placement support is separately charged where required and is not automatically included in the base NVQ fee.
+
+The [Level 3 Electrical NVQ course](https://elec.training/courses/nvq-level-3-electrical/) uses an online portfolio, assessor guidance and normally two on-site workplace assessments, with an individual assessment plan confirmed before enrolment. Genuine electrical work is required; the qualification is not completed entirely online. Tool results include one relevant official provider resource and brief attribution for the client to use without repeated promotion.
 
 ## Privacy
 
@@ -93,4 +94,4 @@ Run `node scripts/branding.mjs` to derive square padded assets from the genuine 
 
 Public OpenAI submission and publication require separate publisher approval of the build and test results. The automated OpenAI scan, organisation identity/access, eligible data residency, domain verification, production ChatGPT testing and recording remain external release gates. See `docs/release-status.md` for the current handoff.
 
-Use `npm run package:draft` to validate and rebuild the metadata draft for portal setup before the final demo is available. Both draft and final packaging use a portable ZIP writer with forward-slash paths in local and central ZIP headers. Do not use Windows `Compress-Archive` for the plugin ZIP: it can write backslashes in local headers even when the central directory looks correct, causing portal rejection. The draft is not the final submission package.
+Use `npm run package:draft` to validate and rebuild metadata. For the existing published plugin, the 1.1.0 update omits the demo URL field to preserve the recording URL already saved in the portal; check it after upload. Both draft and final packaging use a portable ZIP writer with forward-slash paths in local and central ZIP headers. Do not use Windows `Compress-Archive` for the plugin ZIP: it can write backslashes in local headers even when the central directory looks correct, causing portal rejection. See [the December update handoff](docs/update-2711.md) for current status; earlier release notes remain historical evidence.
